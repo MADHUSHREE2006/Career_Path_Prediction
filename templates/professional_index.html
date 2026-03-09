@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Prediction System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 1.8em;
+        }
+
+        .stats-header {
+            display: flex;
+            gap: 30px;
+            font-size: 0.9em;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+        }
+
+        .stat-item i {
+            color: var(--primary);
+        }
+
+        .stat-item strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* Two Column Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .card-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h2 {
+            font-size: 1.25em;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header h2 i {
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3 i {
+            color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input:hover {
+            border-color: var(--secondary);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results Placeholder */
+        .results-placeholder {
+            text-align: center;
+            padding: 80px 40px;
+            color: var(--secondary);
+        }
+
+        .results-placeholder i {
+            font-size: 4em;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+
+        .results-placeholder h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .results-placeholder p {
+            font-size: 0.95em;
+            color: var(--secondary);
+        }
+
+        /* Results Display */
+        .result-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-prediction {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .confidence-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Probability Cards */
+        .prob-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .prob-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .prob-card h4 {
+            font-size: 0.9em;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .prob-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            color: var(--primary);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* Gap Items */
+        .gap-item {
+            padding: 15px;
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .gap-item h4 {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .gap-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--warning);
+            transition: width 0.3s;
+        }
+
+        .strength-item {
+            padding: 12px;
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .strength-item strong {
+            color: var(--dark);
+        }
+
+        /* Roadmap */
+        .roadmap-phase {
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .roadmap-phase h4 {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .roadmap-phase ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .roadmap-phase li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+        }
+
+        .roadmap-phase li:last-child {
+            border-bottom: none;
+        }
+
+        .roadmap-phase li i {
+            color: var(--success);
+        }
+
+        /* Recommendations */
+        .rec-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rec-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            font-size: 0.9em;
+        }
+
+        .rec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .rec-list li i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        /* Peer Comparison */
+        .peer-highlight {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .peer-percentile {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .peer-label {
+            font-size: 1em;
+            font-weight: 600;
+            color: #92400e;
+            margin-top: 5px;
+        }
+
+        .peer-sublabel {
+            font-size: 0.85em;
+            color: #78350f;
+            margin-top: 5px;
+        }
+
+        .peer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .peer-stat {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .peer-stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .peer-stat-label {
+            font-size: 0.8em;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .peer-stat-avg {
+            font-size: 0.75em;
+            color: var(--secondary);
+            margin-top: 3px;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .prob-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .peer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-header {
+                display: none;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Career Path Prediction System</span>
+            </div>
+            <div class="stats-header">
+                <div class="stat-item">
+                    <i class="fas fa-brain"></i>
+                    <span><strong>96%</strong> Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span><strong>500+</strong> Students</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span><strong>12K+</strong> Data Points</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="layout">
+            <!-- LEFT: Input Form -->
+            <div class="left-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-edit"></i> Student Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="predictionForm">
+                            <!-- Academic Performance -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-book-open"></i> Academic Performance</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Semester 1 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem1_cgpa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Semester 2 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem2_cgpa" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Semester 3 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem3_cgpa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Semester 4 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem4_cgpa" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Semester 5 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem5_cgpa" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Semester 6 CGPA</label>
+                                        <input type="number" step="0.01" min="0" max="10" name="sem6_cgpa" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience & Activities -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-briefcase"></i> Experience & Activities</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Internships</label>
+                                        <input type="number" min="0" name="internships" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Research Papers</label>
+                                        <input type="number" min="0" name="research_papers" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Hackathons</label>
+                                        <input type="number" min="0" name="hackathons" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Certifications</label>
+                                        <input type="number" min="0" name="certifications" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Projects</label>
+                                    <input type="number" min="0" name="projects" required>
+                                </div>
+                            </div>
+
+                            <!-- Skills & Competencies -->
+                            <div class="form-section">
+                                <h3><i class="fas fa-star"></i> Skills & Competencies</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Technical Skills (1-10)</label>
+                                        <input type="number" min="1" max="10" name="technical_skills" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Soft Skills (1-10)</label>
+                                        <input type="number" min="1" max="10" name="soft_skills" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Leadership (1-10)</label>
+                                        <input type="number" min="1" max="10" name="leadership" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Extracurricular (1-10)</label>
+                                        <input type="number" min="1" max="10" name="extracurricular" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Aptitude Score (0-100)</label>
+                                    <input type="number" min="0" max="100" name="aptitude_score" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-chart-line"></i> Predict Career Path
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Results -->
+            <div class="right-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-bar"></i> Prediction Results</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="result">
+                            <div class="results-placeholder">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>Awaiting Prediction</h3>
+                                <p>Fill in the student information form and click "Predict Career Path" to see detailed results and recommendations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const resultDiv = document.getElementById('result');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="loading"><div class="spinner"></div> Analyzing...</div>';
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    resultDiv.innerHTML = `<div class="error">${result.error}</div>`;
+                } else {
+                    displayResults(result);
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-chart-line"></i> Predict Career Path';
+        });
+        
+        function displayResults(result) {
+            const resultDiv = document.getElementById('result');
+            
+            // Probability cards
+            const probCards = Object.entries(result.probabilities)
+                .map(([path, prob]) => `
+                    <div class="prob-card">
+                        <h4>${path}</h4>
+                        <div class="prob-value">${(prob * 100).toFixed(1)}%</div>
+                    </div>
+                `).join('');
+            
+            // Skill gaps
+            let skillGapsHTML = '';
+            if (result.skill_gaps && result.skill_gaps.gaps.length > 0) {
+                const gapsHTML = result.skill_gaps.gaps.map(gap => `
+                    <div class="gap-item">
+                        <h4>${gap.skill}</h4>
+                        <div class="gap-details">
+                            <span>Current: ${gap.current}</span>
+                            <span>Required: ${gap.required}</span>
+                            <span>Gap: ${gap.gap}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${gap.percentage}%"></div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                skillGapsHTML = `
+                    <div class="info-card">
+                        <h3><i class="fas fa-chart-bar"></i> Skill Gap Analysis</h3>
+                        ${gapsHTML}
+                    </div>
+                `;
+            }
+            
+            // Strengths
+            let strengthsHTML = '';
+            if (result.skill_gaps && result.skill_gaps.strengths.length > 0) {
+                const strengths = result.skill_gaps.strengths.map(str => `
+                    <div class="strength-item">
+                        <strong>${str.skill}:</strong> ${str.current} (Required: ${str.required}) 
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    </div>
+                `).join('');
+                
+                strengthsHTML = `
+                    <div class="info-card">
+                        <h3><i class="fas fa-star"></i> Your Strengths</h3>
+                        ${strengths}
+                    </div>
+                `;
+            }
+            
+            // Career roadmap
+            let roadmapHTML = '';
+            if (result.career_roadmap && result.career_roadmap.length > 0) {
+                const roadmap = result.career_roadmap.map(phase => `
+                    <div class="roadmap-phase">
+                        <h4>${phase.phase}</h4>
+                        <ul>
+                            ${phase.tasks.map(task => `
+                                <li><i class="fas fa-check-circle"></i> ${task}</li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+                
+                roadmapHTML = `
+                    <div class="info-card">
+                        <h3><i class="fas fa-road"></i> Career Roadmap</h3>
+                        ${roadmap}
+                    </div>
+                `;
+            }
+            
+            // Peer comparison
+            let peerHTML = '';
+            if (result.peer_comparison) {
+                const peer = result.peer_comparison;
+                peerHTML = `
+                    <div class="info-card">
+                        <h3><i class="fas fa-users"></i> Peer Comparison</h3>
+                        <div class="peer-highlight">
+                            <div class="peer-percentile">${peer.cgpa_percentile}%</div>
+                            <div class="peer-label">CGPA Percentile</div>
+                            <div class="peer-sublabel">Among ${peer.total_peers} students pursuing ${result.prediction}</div>
+                        </div>
+                        <div class="peer-grid">
+                            <div class="peer-stat">
+                                <div class="peer-stat-value">${peer.your_cgpa}</div>
+                                <div class="peer-stat-label">Your CGPA</div>
+                                <div class="peer-stat-avg">Avg: ${peer.avg_cgpa}</div>
+                            </div>
+                            <div class="peer-stat">
+                                <div class="peer-stat-value">${peer.your_internships}</div>
+                                <div class="peer-stat-label">Your Internships</div>
+                                <div class="peer-stat-avg">Avg: ${peer.avg_internships}</div>
+                            </div>
+                            <div class="peer-stat">
+                                <div class="peer-stat-value">${peer.your_projects}</div>
+                                <div class="peer-stat-label">Your Projects</div>
+                                <div class="peer-stat-avg">Avg: ${peer.avg_projects}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Recommendations
+            let recsHTML = '';
+            if (result.recommendations && result.recommendations.length > 0) {
+                const recs = result.recommendations.map(rec => `
+                    <li><i class="fas fa-lightbulb"></i> <span>${rec}</span></li>
+                `).join('');
+                
+                recsHTML = `
+                    <div class="info-card">
+                        <h3><i class="fas fa-compass"></i> Recommendations</h3>
+                        <ul class="rec-list">
+                            ${recs}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result-header">
+                    <div class="result-label">Predicted Career Path</div>
+                    <div class="result-prediction">${result.prediction}</div>
+                    <div class="confidence-badge">
+                        <i class="fas fa-check-circle"></i> ${result.confidence_metrics.confidence_level} Confidence
+                    </div>
+                </div>
+                
+                <div class="prob-grid">
+                    ${probCards}
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-line"></i> Key Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-value">${result.derived_metrics.avg_cgpa}</div>
+                            <div class="metric-label">Average CGPA</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">${result.derived_metrics.cgpa_trend > 0 ? '+' : ''}${result.derived_metrics.cgpa_trend}</div>
+                            <div class="metric-label">CGPA Trend</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">${result.derived_metrics.total_experience}</div>
+                            <div class="metric-label">Total Experience</div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${skillGapsHTML}
+                ${strengthsHTML}
+                ${roadmapHTML}
+                ${peerHTML}
+                ${recsHTML}
+            `;
+        }
+    </script>
+</body>
+</html>

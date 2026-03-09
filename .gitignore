@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyc
+.Python
+
+# Virtual Environment
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Models (Large files - don't push to Git)
+models_real/*.pkl
+models/*.pkl
+
+# Data Files (Large - don't push to Git)
+real_student_data.csv
+dataset_metadata.json
+
+# Student History (Privacy - don't push)
+student_history/*.json
+
+# Results (Can be regenerated)
+results_real/*.json
+results_real/*.csv
+
+# Visualizations (Can be regenerated)
+visualizations_real/*.png
+
+# Reports folder (empty)
+reports/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.cache
+
+# OS files
+Thumbs.db
+.DS_Store
